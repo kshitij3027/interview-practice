@@ -1,0 +1,20 @@
+[
+ {"merchant":"OAK","payment":"P2","revision":2,"state":"paid","buyer":"B1","minute":7,"cents":500},
+ {"merchant":"OAK","payment":"P1","revision":1,"state":"paid","buyer":"B1","minute":3,"cents":300},
+ {"merchant":"OAK","payment":"P2","revision":1,"state":"paid","buyer":"B9","minute":6,"cents":700},
+ {"merchant":"OAK","payment":"P10","revision":1,"state":"paid","buyer":"B1","minute":7,"cents":800},
+ {"merchant":"OAK","payment":"P3","revision":1,"state":"paid","buyer":"B1","minute":10,"cents":900},
+ {"merchant":"OAK","payment":"P4","revision":1,"state":"paid","buyer":"B2","minute":2,"cents":100},
+ {"merchant":"OAK","payment":"P5","revision":1,"state":"paid","buyer":"B2","minute":8,"cents":0},
+ {"merchant":"OAK","payment":"P6","revision":2,"state":"void","buyer":null,"minute":null,"cents":null},
+ {"merchant":"OAK","payment":"P6","revision":1,"state":"paid","buyer":"B2","minute":9,"cents":600},
+ {"merchant":"OAK","payment":"P7","revision":3,"state":"paid","buyer":"B3","minute":8,"cents":400},
+ {"merchant":"OAK","payment":"P7","revision":2,"state":"void","buyer":null,"minute":null,"cents":null},
+ {"merchant":"OAK","payment":"P8","revision":1,"state":"paid","buyer":"B3","minute":8,"cents":450},
+ {"merchant":"OAK","payment":"P8","revision":1,"state":"paid","buyer":"B3","minute":8,"cents":450},
+ {"merchant":"OAK","payment":"P9","revision":1,"state":"paid","buyer":"B4","minute":999999999999,"cents":1000000000},
+ {"merchant":"SFO","payment":"P1","revision":1,"state":"paid","buyer":"B1","minute":3,"cents":2000},
+ {"merchant":"SFO","payment":"P2","revision":1,"state":"paid","buyer":"B1","minute":7,"cents":3000},
+ {"merchant":"SFO","payment":"P3","revision":1,"state":"paid","buyer":"B5","minute":7,"cents":100},
+ {"merchant":"SEA","payment":"P1","revision":1,"state":"void","buyer":null,"minute":null,"cents":null}
+]
