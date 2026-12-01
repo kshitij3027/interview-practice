@@ -1,0 +1,21 @@
+{
+  "revision": 1,
+  "products": [
+    {"sku":"B-01","name":"Travel bottle","category":"gear","active":true,"priceCents":1299},
+    {"sku":"B-02","name":"Steel flask","category":"gear","active":true,"priceCents":2000},
+    {"sku":"C-01","name":"Single-origin coffee","category":"pantry","active":true,"priceCents":999},
+    {"sku":"C-02","name":"Tea sampler","category":"pantry","active":true,"priceCents":501},
+    {"sku":"G-01","name":"Gift sleeve","category":"extras","active":true,"priceCents":0},
+    {"sku":"X-01","name":"Retired tumbler","category":"gear","active":false,"priceCents":1800}
+  ],
+  "promotions": [
+    {"id":"GEAR-Z","kind":"percent","category":"gear","bps":1000,"start":"2026-12-01","end":"2026-12-15"},
+    {"id":"GEAR-A","kind":"percent","category":"gear","bps":1000,"start":"2026-12-01","end":"2026-12-15"},
+    {"id":"GEAR-3","kind":"bundle","category":"gear","buy":2,"free":1,"start":"2026-12-01","end":"2026-12-15"},
+    {"id":"COFFEE-15","kind":"percent","category":"pantry","bps":1500,"start":"2026-12-01","end":"2026-12-15"},
+    {"id":"COFFEE-VIP","kind":"percent","category":"pantry","bps":2500,"coupon":"VIP","start":"2026-12-01","end":"2026-12-15"},
+    {"id":"ORDER-10","kind":"order","minCents":3000,"offCents":700,"exclusive":false,"start":"2026-12-01","end":"2026-12-15"},
+    {"id":"ORDER-VIP","kind":"order","minCents":3000,"offCents":1300,"exclusive":true,"coupon":"VIP","start":"2026-12-01","end":"2026-12-15"},
+    {"id":"ORDER-OLD","kind":"order","minCents":0,"offCents":5000,"exclusive":false,"start":"2026-11-01","end":"2026-12-01"}
+  ]
+}
