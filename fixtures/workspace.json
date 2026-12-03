@@ -1,0 +1,17 @@
+{"depots":[{"id":"west","name":"West Hub","policyRevision":3},{"id":"east","name":"East Hub","policyRevision":1}],"zones":[
+{"depot":"west","id":"z-core","team":"Bike","priority":10,"active":true,"bounds":[0,0,100,100],"cutouts":[[20,20,40,40]]},
+{"depot":"west","id":"a-river","team":"Van","priority":10,"active":true,"bounds":[30,-20,100,70],"cutouts":[]},
+{"depot":"west","id":"z-wide","team":"Truck","priority":2,"active":true,"bounds":[-50,-50,200,200],"cutouts":[]},
+{"depot":"west","id":"a-closed","team":"Express","priority":99,"active":false,"bounds":[0,0,100,100],"cutouts":[]},
+{"depot":"east","id":"z-core","team":"East Crew","priority":5,"active":true,"bounds":[0,0,100,100],"cutouts":[]}],"stops":[
+{"depot":"west","id":"S01","name":"Library","x":0,"y":0,"team":null,"source":"none","revision":0,"note":""},
+{"depot":"west","id":"S02","name":"River Cafe","x":35,"y":35,"team":null,"source":"none","revision":1,"note":"Gate on east side"},
+{"depot":"west","id":"S03","name":"Museum","x":60,"y":60,"team":"Bike","source":"auto","revision":2,"note":""},
+{"depot":"west","id":"S04","name":"Depot Annex","x":100,"y":70,"team":null,"source":"none","revision":0,"note":""},
+{"depot":"west","id":"S05","name":"Restricted Block","x":20,"y":20,"team":null,"source":"none","revision":0,"note":""},
+{"depot":"west","id":"S06","name":"VIP Office","x":10,"y":10,"team":"Express","source":"manual","revision":4,"note":"Special arrangement"},
+{"depot":"west","id":"S07","name":"Pending Address","x":null,"y":0,"team":null,"source":"none","revision":0,"note":""},
+{"depot":"west","id":"S08","name":"Outer Farm","x":200,"y":0,"team":"Truck","source":"auto","revision":1,"note":""},
+{"depot":"west","id":"S09","name":"South Store","x":-5,"y":-5,"team":"Truck","source":"auto","revision":0,"note":""},
+{"depot":"east","id":"S01","name":"East Library","x":0,"y":0,"team":null,"source":"none","revision":0,"note":""},
+{"depot":"east","id":"E02","name":"East Clinic","x":99,"y":99,"team":null,"source":"none","revision":0,"note":""}]}
