@@ -1,0 +1,26 @@
+[
+  {"shift_id":"NORTH","capacity":10,"recipes":{"powder":1,"glaze":0},"jobs":[
+    {"job_id":"A","recipe":"powder","weight":6,"minutes":2,"new_run":false},
+    {"job_id":"B","recipe":"powder","weight":4,"minutes":30,"new_run":false},
+    {"job_id":"C","recipe":"powder","weight":6,"minutes":30,"new_run":false},
+    {"job_id":"D","recipe":"powder","weight":4,"minutes":2,"new_run":false},
+    {"job_id":"E","recipe":"powder","weight":2,"minutes":4,"new_run":true},
+    {"job_id":"F","recipe":"glaze","weight":5,"minutes":7,"new_run":false},
+    {"job_id":"G","recipe":"glaze","weight":5,"minutes":7,"new_run":false}
+  ]},
+  {"shift_id":"NORTH","capacity":2,"recipes":{"powder":0},"jobs":[
+    {"job_id":"A","recipe":"powder","weight":1,"minutes":9,"new_run":false},
+    {"job_id":"B","recipe":"powder","weight":1,"minutes":9,"new_run":false},
+    {"job_id":"C","recipe":"powder","weight":1,"minutes":9,"new_run":false}
+  ]},
+  {"shift_id":"SOUTH","capacity":4,"recipes":{"glaze":2},"jobs":[
+    {"job_id":"X","recipe":"glaze","weight":5,"minutes":8,"new_run":false},
+    {"job_id":"Y","recipe":"glaze","weight":6,"minutes":9,"new_run":false}
+  ]},
+  {"shift_id":"EMPTY","capacity":1,"recipes":{},"jobs":[]},
+  {"shift_id":"BAD","capacity":true,"recipes":{},"jobs":[]},
+  {"shift_id":"WEST","capacity":1000000000,"recipes":{"glaze":1000000000},"jobs":[
+    {"job_id":"P","recipe":"glaze","weight":1000000000,"minutes":1000000000,"new_run":false},
+    {"job_id":"Q","recipe":"glaze","weight":1000000000,"minutes":1000000000,"new_run":false}
+  ]}
+]
