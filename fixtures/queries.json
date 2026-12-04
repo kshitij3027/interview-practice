@@ -1,0 +1,14 @@
+[
+  {"shop":"north","filters":{"color":["red"],"size":["XL"]},"facets":["color","size","material","fit"],"limit":10},
+  {"shop":"north","filters":{"color":["blue","red","red"],"size":["XL"],"material":["cotton"]},"facets":["color","size","material"],"limit":2},
+  {"shop":"north","filters":{},"facets":["color","size","material","fit"],"limit":2},
+  {"shop":"north","filters":{"color":["purple"]},"facets":["color","size"],"limit":20},
+  {"shop":"outlet","filters":{},"facets":["color","size"],"limit":20},
+  {"shop":"empty","filters":{},"facets":["color"],"limit":5},
+  {"shop":"north","filters":{"size":["XL"]},"facets":[],"limit":1},
+  {"shop":"north","filters":{"material":["linen"]},"facets":["color","size"],"limit":10},
+  {"shop":"north","filters":{"color":["red"]},"facets":["color"],"limit":true},
+  {"shop":"north","filters":{"color":[]},"facets":["color"],"limit":3},
+  {"shop":"ghost","filters":{},"facets":[],"limit":1},
+  null
+]

@@ -1,0 +1,31 @@
+{
+  "shops": ["north", "outlet", "empty"],
+  "facets": ["color", "size", "material", "fit"],
+  "products": [
+    {"shop":"north","id":"tee","listed":true},
+    {"shop":"north","id":"polo","listed":true},
+    {"shop":"north","id":"hoodie","listed":true},
+    {"shop":"north","id":"linen","listed":true},
+    {"shop":"north","id":"archive","listed":false},
+    {"shop":"north","id":"orphan","listed":true},
+    {"shop":"outlet","id":"tee","listed":true},
+    {"shop":"outlet","id":"polo","listed":true},
+    {"shop":"north","id":"tee","listed":true}
+  ],
+  "variants": [
+    {"shop":"north","id":"v1","product":"tee","available":true,"attrs":{"color":"red","size":"S","material":"cotton","fit":"regular"}},
+    {"shop":"north","id":"v2","product":"tee","available":true,"attrs":{"color":"blue","size":"XL","material":"cotton","fit":"regular"}},
+    {"shop":"north","id":"v3","product":"tee","available":true,"attrs":{"color":"blue","size":"XL","material":"cotton","fit":"relaxed"}},
+    {"shop":"north","id":"v4","product":"tee","available":false,"attrs":{"color":"red","size":"XL","material":"cotton"}},
+    {"shop":"north","id":"v5","product":"polo","available":true,"attrs":{"color":"red","size":"XL","material":"cotton","fit":"regular"}},
+    {"shop":"north","id":"v6","product":"polo","available":true,"attrs":{"color":"blue","size":"XL","material":"poly"}},
+    {"shop":"north","id":"v7","product":"hoodie","available":true,"attrs":{"color":"red","size":"M","material":"cotton"}},
+    {"shop":"north","id":"v8","product":"hoodie","available":true,"attrs":{"color":"green","size":"XL","material":"cotton"}},
+    {"shop":"north","id":"v9","product":"linen","available":true,"attrs":{"size":"XL","material":"linen"}},
+    {"shop":"north","id":"v10","product":"linen","available":true,"attrs":{"color":"white","material":"linen"}},
+    {"shop":"north","id":"v11","product":"archive","available":true,"attrs":{"color":"red","size":"XL","material":"cotton"}},
+    {"shop":"outlet","id":"v1","product":"tee","available":true,"attrs":{"color":"red","size":"XL","material":"cotton"}},
+    {"shop":"outlet","id":"v2","product":"polo","available":false,"attrs":{"color":"blue","size":"XL"}},
+    {"shop":"north","id":"v2","product":"tee","available":true,"attrs":{"fit":"regular","material":"cotton","size":"XL","color":"blue"}}
+  ]
+}
