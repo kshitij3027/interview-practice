@@ -1,0 +1,13 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {execFileSync, spawnSync} from 'node:child_process';
+import {readFileSync} from 'node:fs';
+import {parseAsset, label} from '../catalog.mjs';
+const rows = JSON.parse(readFileSync(new URL('../fixtures/exports.json', import.meta.url), 'utf8'));
+test('label contract', () => { assert.equal(label('  CAFE\u0301\t  NOW\n'), 'café now'); assert.equal(label('Go!'), 'go!'); });
+test('preserves equal-time order and raw text', () => { const a = parseAsset(rows[0]); assert.deepEqual(a.previous.slice(2,4).map(c => c.id), ['p3','p4']); assert.equal(a.previous[0].text, 'YES'); });
+test('allows empty export and zero tolerance', () => assert.equal(parseAsset(rows[4]).previous.length, 0));
+test('rejects boolean tolerance and invalid time order', () => { assert.throws(() => parseAsset(rows[5])); assert.throws(() => parseAsset({...rows[0], previous:[...rows[0].previous].reverse()})); });
+test('rejects duplicate cue IDs', () => assert.throws(() => parseAsset({...rows[0], previous:[rows[0].previous[0],rows[0].previous[0]]})));
+test('CLI preserves positions and invalid entries', () => { const out = JSON.parse(execFileSync(process.execPath, ['cli.mjs','fixtures/exports.json'], {encoding:'utf8'})); assert.equal(out.length, rows.length); assert.deepEqual(out[5], {asset_id:'bad',status:'invalid_asset'}); assert.equal(out[6].asset_id,'training'); });
+test('missing input is a fatal CLI error', () => { const r = spawnSync(process.execPath, ['cli.mjs','fixtures/no-such-file.json'], {encoding:'utf8'}); assert.notEqual(r.status,0); assert.equal(r.stdout,''); });

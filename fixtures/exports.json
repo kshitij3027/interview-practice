@@ -1,0 +1,9 @@
+[
+  {"asset_id":"training","tolerance_ms":100,"previous":[{"id":"p1","start_ms":0,"text":"YES"},{"id":"p2","start_ms":100,"text":"yes"},{"id":"p3","start_ms":200,"text":"Next slide"},{"id":"p4","start_ms":200,"text":" "},{"id":"p5","start_ms":250,"text":"Café"}],"current":[{"id":"c1","start_ms":90,"text":" yes "},{"id":"c2","start_ms":190,"text":"Yes"},{"id":"c3","start_ms":200,"text":"Next\t slide"},{"id":"c4","start_ms":200,"text":""},{"id":"c5","start_ms":350,"text":"Cafe\u0301"}]},
+  {"asset_id":"crossing","tolerance_ms":10,"previous":[{"id":"a","start_ms":10,"text":"first"},{"id":"b","start_ms":10,"text":"second"}],"current":[{"id":"a","start_ms":10,"text":"second"},{"id":"b","start_ms":10,"text":"first"}]},
+  {"asset_id":"tie","tolerance_ms":5,"previous":[{"id":"p0","start_ms":0,"text":"okay"},{"id":"p1","start_ms":10,"text":"okay"}],"current":[{"id":"c0","start_ms":5,"text":"okay"}]},
+  {"asset_id":"drift","tolerance_ms":20,"previous":[{"id":"p0","start_ms":0,"text":"Go"},{"id":"p1","start_ms":9,"text":"Go"}],"current":[{"id":"c0","start_ms":10,"text":"go"}]},
+  {"asset_id":"empty","tolerance_ms":0,"previous":[],"current":[{"id":"c1","start_ms":0,"text":"Hi"}]},
+  {"asset_id":"bad","tolerance_ms":true,"previous":[],"current":[]},
+  {"asset_id":"training","tolerance_ms":0,"previous":[{"id":"x","start_ms":0,"text":"Go!"}],"current":[{"id":"x","start_ms":0,"text":"Go"}]}
+]
