@@ -1,0 +1,12 @@
+[
+  {"id":"base","parent":null,"edits":[{"key":"api/timeout","value":"30"},{"key":"api/retry","value":"2"},{"key":"api2/timeout","value":"15"},{"key":"ui/theme","value":"light"},{"key":"ui/banner","value":""},{"key":"region","value":"us-west"},{"key":"cache/ttl","value":"90"}]},
+  {"id":"blue","parent":"base","edits":[{"key":"api/timeout","value":"45"},{"key":"api/retry","value":null},{"key":"ui/banner","value":"Bienvenue"},{"key":"new/flag","value":"off"}]},
+  {"id":"green","parent":"base","edits":[{"key":"api/timeout","value":"45"},{"key":"new/flag","value":"on"},{"key":"api/retry","value":null},{"key":"ui/banner","value":"Bienvenue"},{"key":"new/flag","value":"off"}]},
+  {"id":"rollback","parent":"blue","edits":[{"key":"api/timeout","value":"30"},{"key":"api/retry","value":"2"},{"key":"ui/banner","value":""},{"key":"new/flag","value":null},{"key":"missing","value":null}]},
+  {"id":"canary","parent":"green","edits":[{"key":"api/timeout","value":"60"},{"key":"api2/timeout","value":null},{"key":"ui/banner","value":null},{"key":"api/zeta","value":"enabled"}]},
+  {"id":"copy","parent":"canary","edits":[]},
+  {"id":"blank","parent":null,"edits":[]},
+  {"id":"manual","parent":"blank","edits":[{"key":"ui/theme","value":"light"},{"key":"region","value":"us-west"},{"key":"api/retry","value":"2"},{"key":"cache/ttl","value":"90"},{"key":"ui/banner","value":""},{"key":"api2/timeout","value":"15"},{"key":"api/timeout","value":"30"}]},
+  {"id":"cleanup","parent":"canary","edits":[{"key":"api/zeta","value":null},{"key":"api/timeout","value":"45"},{"key":"api2/timeout","value":"15"},{"key":"ui/banner","value":"Bienvenue"}]},
+  {"id":"locale","parent":"cleanup","edits":[{"key":"ui/banner","value":"ようこそ"},{"key":"API/timeout","value":"10"},{"key":"ui/theme","value":"dark"},{"key":"ui/theme","value":"light"}]}
+]

@@ -1,0 +1,17 @@
+[
+  {"id":"r1","before":"base","after":"blue","prefix":"","cursor":"","limit":2},
+  {"id":"r2","before":"base","after":"blue","prefix":"","cursor":"api/timeout","limit":2},
+  {"id":"r3","before":"blue","after":"green","prefix":"","cursor":"","limit":10},
+  {"id":"r4","before":"base","after":"rollback","prefix":"","cursor":"","limit":5},
+  {"id":"r5","before":"canary","after":"green","prefix":"api","cursor":"api/u","limit":1},
+  {"id":"r6","before":"canary","after":"copy","prefix":"","cursor":"","limit":1},
+  {"id":"r7","before":"base","after":"manual","prefix":"","cursor":"","limit":5},
+  {"id":"r8","before":"green","after":"canary","prefix":"ui/","cursor":"","limit":3},
+  {"id":"r9","before":"blank","after":"locale","prefix":"api","cursor":"z","limit":1},
+  {"id":"r10","before":"green","after":"cleanup","prefix":"","cursor":"","limit":5},
+  {"id":"r10","before":"cleanup","after":"locale","prefix":"","cursor":"","limit":10},
+  {"id":"r11","before":"blank","after":"base","prefix":"ui/","cursor":"","limit":2},
+  {"id":"r12","before":"ghost","after":"base","prefix":"","cursor":"","limit":2},
+  {"id":"r13","before":"base","after":"blue","prefix":"","cursor":"","limit":true},
+  null
+]
