@@ -1,0 +1,21 @@
+[
+ {"id":"north","name":"North legal","documents":[
+  {"id":"D-01","title":"Refund conversation","revision":4,"text":"Hi 😀 Zoë\r\nRef: AB-123; email: x@y.test.\nNote: [REDACTED] is a literal.","findings":[
+   {"id":"F-03","unit":"scalar","start":18,"end":22,"anchor":"123;","decision":"accepted"},
+   {"id":"F-01","unit":"utf16","start":3,"end":9,"anchor":"😀 Zoë","decision":"accepted"},
+   {"id":"F-02","unit":"byte","start":19,"end":25,"anchor":"AB-123","decision":"accepted"},
+   {"id":"F-04","unit":"scalar","start":30,"end":38,"anchor":"x@y.test","decision":"accepted"},
+   {"id":"F-05","unit":"byte","start":-2,"end":1,"anchor":"?","decision":"dismissed"}
+  ]},
+  {"id":"D-02","title":"Account follow-up","revision":2,"text":"A😀B é. PIN 2468; PIN 2468.","findings":[
+   {"id":"P-01","unit":"utf16","start":2,"end":3,"anchor":"😀","decision":"accepted"},
+   {"id":"P-02","unit":"scalar","start":12,"end":16,"anchor":"2468","decision":"pending"},
+   {"id":"P-03","unit":"scalar","start":0,"end":1,"anchor":"B","decision":"accepted"}
+  ]},
+  {"id":"D-03","title":"Public status","revision":1,"text":"Public service restored.\r\nNo account information.","findings":[]}
+ ]},
+ {"id":"south","name":"South legal","documents":[
+  {"id":"D-01","title":"Vendor transcript","revision":1,"text":"ID: 88; ok.","findings":[{"id":"V-1","unit":"byte","start":4,"end":6,"anchor":"88","decision":"pending"}]},
+  {"id":"D-90","title":"Internal memo","revision":1,"text":"Internal only.","findings":[]}
+ ]}
+]
