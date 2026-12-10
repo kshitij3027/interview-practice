@@ -1,0 +1,21 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {once} from 'node:events';
+import {app} from '../src/server.mjs';
+test('HTTP assets, scoped log and publication',async t=>{
+  const server=app().listen(0,'127.0.0.1'); await once(server,'listening');
+  t.after(()=>new Promise(resolve=>server.close(resolve)));
+  const base='http://127.0.0.1:'+server.address().port;
+  const get=path=>fetch(base+path);
+  assert.match(await (await get('/')).text(),/ShiftWire/);
+  for (const file of ['/app.mjs','/api.mjs','/style.css']) assert.equal((await get(file)).status,200);
+  const sites=await (await get('/api/sites')).json(); assert.equal(sites.length,2); assert.equal(sites[0].readers.length,3);
+  assert.equal((await get('/api/log?site=missing')).status,404);
+  const before=await (await get('/api/log?site=south')).json(); assert.equal(before.length,2);
+  const post=body=>fetch(base+'/api/publish?site=south',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(body)});
+  assert.equal((await post({message:'bad'})).status,400);
+  const response=await post({category:'safety',message:'Gate reopened',occurredAt:'2026-12-10T01:00:00Z',audience:[]});
+  assert.equal(response.status,201); assert.equal((await response.json()).id,'n-3');
+  const after=await (await get('/api/log?site=south&q=gate')).json(); assert.equal(after[0].message,'Gate reopened');
+  assert.equal((await (await get('/api/log?site=north')).json()).length,7);
+});

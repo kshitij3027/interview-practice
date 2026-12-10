@@ -1,0 +1,15 @@
+[
+  {"id":"north","name":"North plant","readers":[{"id":"r1","name":"Ari","role":"operator"},{"id":"r2","name":"Bea","role":"lead"},{"id":"r3","name":"Cal","role":"operator"}],"notices":[
+    {"id":"n-1","seq":1,"occurredAt":"2026-12-10T07:00:00Z","category":"safety","message":"Guard inspection complete","audience":[]},
+    {"id":"n-2","seq":2,"occurredAt":"2026-12-10T08:00:00Z","category":"quality","message":"Lot 18 hold","audience":["lead"]},
+    {"id":"n-3","seq":3,"occurredAt":"2026-12-10T08:00:00Z","category":"maintenance","message":"Press 4 seal replaced","audience":["operator"]},
+    {"id":"n-4","seq":4,"occurredAt":"2026-12-10T06:30:00Z","category":"safety","message":"Guard check follow-up","audience":["operator","lead"]},
+    {"id":"n-5","seq":5,"occurredAt":"2026-12-10T08:00:00Z","category":"maintenance","message":"Press 2 ready","audience":[]},
+    {"id":"n-6","seq":6,"occurredAt":"2026-12-10T05:00:00Z","category":"quality","message":"Lot 17 cleared","audience":[]},
+    {"id":"n-7","seq":7,"occurredAt":"2026-12-10T09:00:00Z","category":"safety","message":"East entrance closed","audience":["lead"]}
+  ]},
+  {"id":"south","name":"South plant","readers":[{"id":"r1","name":"Dev","role":"lead"},{"id":"r9","name":"Eli","role":"operator"}],"notices":[
+    {"id":"n-1","seq":1,"occurredAt":"2026-12-10T08:00:00Z","category":"quality","message":"South lot cleared","audience":[]},
+    {"id":"n-2","seq":2,"occurredAt":"2026-12-10T09:00:00Z","category":"maintenance","message":"South pump stopped","audience":["lead"]}
+  ]}
+]

@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>ShiftWire</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><h1>ShiftWire</h1><p>Shift handoff publication console</p><label>Site <select id="site"></select></label><p id="status" role="status"></p>
+<section><h2>Publish notice</h2><form id="publish"><label>Category <select name="category"><option>safety</option><option>quality</option><option>maintenance</option></select></label><label>Occurrence (UTC) <input name="occurredAt" required value="2026-12-10T07:30:00Z"></label><label>Message <input name="message" maxlength="500" required></label><label>Audience <select name="audience" multiple></select></label><small>None selected means everyone.</small><button>Publish</button></form></section>
+<section><h2>Administrative log</h2><label>Search <input id="query" type="search"></label><button id="reload">Reload</button><ul id="log"></ul></section></main><script type="module" src="/app.mjs"></script></body></html>
