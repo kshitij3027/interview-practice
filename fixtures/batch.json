@@ -1,0 +1,29 @@
+{
+  "tenants": ["WEST", "EU", "EMPTY"],
+  "rules": [
+    {"tenant":"WEST","id":"R2","phrase":["battery","fire"]},
+    {"tenant":"WEST","id":"R1","phrase":["fire"]},
+    {"tenant":"WEST","id":"R3","phrase":["fire","fire"]},
+    {"tenant":"WEST","id":"R4","phrase":["fire","fire","fire"]},
+    {"tenant":"WEST","id":"R5","phrase":["BATTERY","FIRE"]},
+    {"tenant":"WEST","id":"R6","phrase":["recall","battery","fire"]},
+    {"tenant":"WEST","id":"R7","phrase":["battery","fire!"]},
+    {"tenant":"WEST","id":"R8","phrase":["stop","use"]},
+    {"tenant":"WEST","id":"R9","phrase":["unsafe"]},
+    {"tenant":"EU","id":"R1","phrase":["straße"]},
+    {"tenant":"EU","id":"R2","phrase":["café","rappel"]},
+    {"tenant":"EU","id":"R3","phrase":["fire"]},
+    {"tenant":"EMPTY","id":"R1","phrase":["fire"]},
+    {"tenant":"WEST","id":"R2","phrase":["Battery","Fire"]}
+  ],
+  "notices": [
+    {"tenant":"WEST","id":"Z9","tokens":["recall","BATTERY","fire","fire","fire","battery","fire!"]},
+    {"tenant":"EU","id":"Z9","tokens":["STRASSE","cafe\u0301","RAPPEL","Straße"]},
+    {"tenant":"WEST","id":"A1","tokens":["battery","fire","battery","fire","stop"]},
+    {"tenant":"WEST","id":"A2","tokens":["use","battery"]},
+    {"tenant":"WEST","id":"A3","tokens":["fire"]},
+    {"tenant":"WEST","id":"A4","tokens":[]},
+    {"tenant":"EU","id":"A1","tokens":["cafe","rappel","café","rappel"]},
+    {"tenant":"WEST","id":"Z9","tokens":["RECALL","battery","FIRE","fire","fire","battery","fire!"]}
+  ]
+}
