@@ -1,0 +1,27 @@
+{
+  "folders": [
+    {"id":"photos","parent":"work"}, {"id":"work","parent":"archive"},
+    {"id":"vault","parent":null}, {"id":"archive","parent":null},
+    {"id":"contracts","parent":"archive"}, {"id":"empty","parent":"work"},
+    {"id":"inbox","parent":"vault"}, {"id":"work","parent":"archive"}
+  ],
+  "blobs": [
+    {"id":"shared","bytes":100,"held":false}, {"id":"local","bytes":40,"held":false},
+    {"id":"held","bytes":70,"held":true}, {"id":"cross","bytes":900,"held":false},
+    {"id":"zero","bytes":0,"held":false}, {"id":"orphan","bytes":2000,"held":false},
+    {"id":"single","bytes":1000000000000,"held":false}
+  ],
+  "files": [
+    {"id":"f1","folder":"photos","blob":"shared"},
+    {"id":"f2","folder":"contracts","blob":"shared"},
+    {"id":"f3","folder":"work","blob":"local"},
+    {"id":"f4","folder":"photos","blob":"local"},
+    {"id":"f5","folder":"photos","blob":"local"},
+    {"id":"f6","folder":"contracts","blob":"held"},
+    {"id":"f7","folder":"archive","blob":"cross"},
+    {"id":"f8","folder":"inbox","blob":"cross"},
+    {"id":"f9","folder":"inbox","blob":"zero"},
+    {"id":"f10","folder":"photos","blob":"single"},
+    {"id":"f4","folder":"photos","blob":"local","retry":true}
+  ]
+}
