@@ -37,7 +37,7 @@ Each tuple below is (bare,single,excess,mask). Rectangles use x0,y0,x1,y1 and di
 2. 10x10, (0,0,5,10), (5,0,10,10): (0,100,0,0). No artificial seam at shared x, regardless of input order.
 3. 10x10, (1,1,5,3), (5,7,9,9): (84,16,0,24). Equal covered lengths across x=5 do not imply zero vertical boundary.
 4. 10x10, (1,1,5,5), (5,3,9,7): (68,32,0,28). Partial shared edge cancels exactly; overlap area is zero.
-5. 10x10, (-2,-2,6,6), (2,2,12,12): (16,68,16,16). Clipping, excess, and external edge exclusion.
+5. 10x10, (-2,-2,6,6), (2,2,12,12): (16,68,16,12). Clipping, excess, and external edge exclusion.
 6. 10x10, (2,2,8,8), (3,3,7,7), (4,4,6,6): (64,20,16,24). Excess is union of depth>=2; inner third layer adds no area or mask.
 7. 10x10, (10,0,20,10), (-5,-5,0,0): (100,0,0,0). Empty clipped rectangles must not create boundary events. Same pass ID with different outside coordinates still invalidates panel.
 8. Generate random small integer panels (1..12 per dimension), 0..25 rectangles including negatives, duplicate retries, shuffled order, and coincident bounds. Compare to brute-force cell counts and internal adjacent-cell XOR lengths. Assert area conservation and order invariance. Generate malformed rows separately; no partially valid panel output.
