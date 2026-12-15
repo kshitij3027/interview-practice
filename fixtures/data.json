@@ -1,0 +1,17 @@
+{"workspaces":[{"id":"north","revision":4,"experiments":{"welcome":["A","B","C"],"tour":["A","B"]},"deliveries":[
+{"id":"d01","eventId":"e01","account":"acme","at":"2026-12-01T09:00:00Z","kind":"exposure","experiment":"welcome","arm":"A","active":true},
+{"id":"d02","eventId":"e01","account":"acme","at":"2026-12-01T09:00:00Z","kind":"exposure","experiment":"welcome","arm":"A","active":true},
+{"id":"d03","eventId":"e02","account":"acme","at":"2026-12-01T09:00:00Z","kind":"activation","experiment":null,"arm":null,"active":true},
+{"id":"d04","eventId":"e03","account":"birch","at":"2026-11-30T23:59:59Z","kind":"exposure","experiment":"welcome","arm":"B","active":true},
+{"id":"d05","eventId":"e04","account":"birch","at":"2026-12-02T09:00:00Z","kind":"exposure","experiment":"welcome","arm":"A","active":true},
+{"id":"d06","eventId":"e06","account":"cedar","at":"2026-12-02T10:00:00Z","kind":"exposure","experiment":"welcome","arm":"B","active":true},
+{"id":"d07","eventId":"e05","account":"cedar","at":"2026-12-02T10:00:00Z","kind":"exposure","experiment":"welcome","arm":"A","active":true},
+{"id":"d08","eventId":"e07","account":"delta","at":"2026-12-02T00:00:00Z","kind":"exposure","experiment":"welcome","arm":"B","active":true},
+{"id":"d09","eventId":"e08","account":"delta","at":"2026-12-09T00:00:00Z","kind":"activation","experiment":null,"arm":null,"active":true},
+{"id":"d10","eventId":"e09","account":"elm","at":"2026-12-08T09:00:00Z","kind":"exposure","experiment":"welcome","arm":"B","active":true},
+{"id":"d11","eventId":"e10","account":"elm","at":"2026-12-09T09:00:00Z","kind":"activation","experiment":null,"arm":null,"active":true},
+{"id":"d12","eventId":"e11","account":"fir","at":"2026-12-03T00:00:00Z","kind":"exposure","experiment":"welcome","arm":"A","active":true},
+{"id":"d13","eventId":"e12","account":"fir","at":"2026-12-03T01:00:00Z","kind":"activation","experiment":null,"arm":null,"active":false},
+{"id":"d14","eventId":"e13","account":"fir","at":"2026-12-04T00:00:00Z","kind":"exposure","experiment":"tour","arm":"B","active":true},
+{"id":"d15","eventId":"e14","account":"fir","at":"2026-12-10T00:00:00Z","kind":"exposure","experiment":"welcome","arm":"B","active":true}
+]},{"id":"south","revision":1,"experiments":{"welcome":["A","B"]},"deliveries":[{"id":"d01","eventId":"e01","account":"acme","at":"2026-12-01T09:00:00Z","kind":"exposure","experiment":"welcome","arm":"B","active":true}]}]}
