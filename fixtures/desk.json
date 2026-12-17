@@ -1,0 +1,14 @@
+{
+  "teams": [
+    {"id":"west","name":"Pacific Support","timezone":"America/Los_Angeles","weekdays":{"1":[["09:00","12:00"],["13:00","17:00"]],"2":[["09:00","17:00"]],"3":[["09:00","17:00"]],"4":[["09:00","17:00"]],"5":[["09:00","17:00"]],"7":[["00:00","05:00"]]},"overrides":{"2026-03-09":[],"2026-03-10":[["10:00","14:00"]]}},
+    {"id":"east","name":"London Support","timezone":"Europe/London","weekdays":{"1":[["09:00","17:00"]],"2":[["09:00","17:00"]],"3":[["09:00","17:00"]],"4":[["09:00","17:00"]],"5":[["09:00","17:00"]]},"overrides":{}}
+  ],
+  "tickets": [
+    {"team":"west","id":"T-10","subject":"Gateway rejects signed requests","openedAt":"2026-03-08T08:00:00Z","firstResponseAt":null,"budgetMinutes":180,"holds":[{"start":"2026-03-08T09:30:00Z","end":"2026-03-08T10:30:00Z"}],"note":"Vendor reviewing logs","revision":2},
+    {"team":"west","id":"T-11","subject":"Usage export delayed","openedAt":"2026-03-06T23:00:00Z","firstResponseAt":"2026-03-10T18:30:00Z","budgetMinutes":120,"holds":[{"start":"2026-03-06T23:30:00Z","end":"2026-03-08T09:00:00Z"},{"start":"2026-03-08T08:30:00Z","end":"2026-03-08T10:00:00Z"}],"note":"Check partner queue","revision":1},
+    {"team":"west","id":"T-12","subject":"Dashboard permissions","openedAt":"2026-03-10T17:00:00Z","firstResponseAt":null,"budgetMinutes":60,"holds":[{"start":"2026-03-10T17:30:00Z","end":null},{"start":"2026-03-10T17:40:00Z","end":"2026-03-10T18:00:00Z"}],"note":"Waiting for customer","revision":1},
+    {"team":"west","id":"T-13","subject":"New integration question","openedAt":"2026-03-10T18:00:00Z","firstResponseAt":"2026-03-10T19:00:00Z","budgetMinutes":60,"holds":[],"note":"","revision":1},
+    {"team":"west","id":"T-14","subject":"Future case","openedAt":"2026-03-11T18:00:00Z","firstResponseAt":null,"budgetMinutes":30,"holds":[],"note":"","revision":1},
+    {"team":"east","id":"T-10","subject":"Webhook delivery retries","openedAt":"2026-03-10T09:00:00Z","firstResponseAt":"2026-03-10T09:45:00Z","budgetMinutes":60,"holds":[],"note":"UK customer","revision":1}
+  ]
+}
