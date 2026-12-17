@@ -1,0 +1,42 @@
+# Interviewer notes — POST-PRACTICE ONLY
+
+## Intended design and why the exercise is hard
+This is a full-stack SLA queue, not a calendar-library puzzle. The clock is an accumulated duration over staffed windows minus the union of holds, with a historical evaluation cutoff. The threshold is an instant in a surviving interval, not simply openedAt + budget. A plausible agent-generated solution often computes elapsed correctly for simple weekday tickets but fails DST, duplicate holds, earliest breach, or browser state.
+
+A strong design validates asOf by strict UTC parse plus canonical round-trip, resolves team and tickets, and materializes staffed windows in UTC by iterating local calendar dates (calendar-day increments, never add 86400 seconds). Prefer precomputing windows for the team/date span or caching per date. Empty override must replace the default; missing override falls back to weekday. Convert endpoints using the IANA timezone on their actual date. Use integer epoch seconds/minutes. For each ticket clip all holds to the evaluation lifetime, merge overlaps/touching holds, then subtract them from chronological staffed windows. Accumulate each remaining span; when previous elapsed < budget <= new elapsed, breach timestamp = span start + remaining budget at span start. Continue accumulating until cutoff, but never replace the first breach. A two-pointer sweep across sorted holds and windows is efficient. Separately test whether any original hold contains asOf, because clipping holds at cutoff would hide an active pause. Response precedence is evaluated before breach/paused/running for open tickets. Never mutate source records.
+
+Complexity: with D calendar days, W staffed windows, H holds per ticket and N tickets, precompute windows O(D+W), per-ticket O(H log H + W + H) worst case and O(H+W) temporary space (or O(H) with streamed spans). Restrict windows to relevant lifetime; 90 days and 30 holds make this feasible. A simpler per-ticket date iteration plus merged holds is acceptable if demonstrably within target. An event sweep over clipped boundaries with coverage counts is another defensible approach. A minute-by-minute oracle is excellent for tiny tests but unacceptable as primary production implementation (up to 648 million minute iterations for 5,000 x 90 days before holds). SQL or an external library is unnecessary.
+
+API: preserve existing structured 400/404 errors, don't persist any computed SLA state, return all opened tickets in ASCII order and correct revision. Use UTC output and strict parsing (PHP can silently normalize bad dates). No client clock trust or frontend duplicate implementation. UI can fetch current searched tickets plus full team report in parallel under one monotonically increasing request token, then join by team-local ID and optionally revision. Or extend an existing response while preserving its original contract. On team/time changes invalidate metrics immediately. Search/status filtering and sorting can be client-side or server-assisted, but never mutate ticket source. Missing metrics for future tickets may hide them in SLA view or show them as unavailable in the existing administrative view; do not fabricate a status. Explicit UTC input is important: datetime-local parsed as browser-local will shift asOf. Use the fixture review instant as a sensible default. Note-save completion must trigger a fresh data generation or invalidate metrics. Test out-of-order success and error, including same-input double refresh. An older response must not repopulate a cleared view.
+
+## Independently checked fixture answers
+For asOf 2026-03-10T19:00:00Z, using original fixture revisions:
+
+| Team | ID | elapsed | remaining | status | breachedAt |
+|---|---|---:|---:|---|---|
+| west | T-10 | 300 | 0 | breached | 2026-03-08T12:00:00Z |
+| west | T-11 | 240 | 0 | responded_late | 2026-03-08T11:30:00Z |
+| west | T-12 | 30 | 30 | paused | null |
+| west | T-13 | 60 | 0 | responded_late | 2026-03-10T19:00:00Z |
+| east | T-10 | 45 | 15 | responded_on_time | null |
+
+T-14 absent from west. West Sunday 00:00–05:00 local spans only 240 real minutes on spring-forward day; Monday override is closed; Tuesday override is 17:00–21:00Z. T-11 has 30 minutes Friday before its hold, 120 Sunday after the union, and 90 Tuesday until response. At 2026-03-08T11:59:00Z T-10 is running with 179 elapsed/1 remaining; one minute later it is breached. At 2026-03-10T18:00:00Z T-13 has elapsed 0 and status running; T-12 remains paused because the open hold dominates the ended overlapping hold. These fixture answers were independently calculated using a minute-resolution UTC reference, not a production implementation.
+
+## Hidden checks / adversarial tests
+- Add a west ticket spanning Sunday 2026-11-01 local 00:00–05:00; expect 360 actual minutes, not 300. A hold through the repeated hour is measured in UTC, not by local wall-clock subtraction.
+- Add Monday 2026-03-16 ticket 18:00–21:00Z (11:00–14:00 local): count 120 minutes across the lunch break. Opening inside an unstaffed interval and a hold fully inside lunch should never subtract staffed time.
+- Add an exact duplicate hold and reorder the holds; elapsed and breach must not change. Add holds before opening or after response; clipping should prevent negative elapsed. Hold ending at asOf means unpaused unless another remains active. A hold starting at asOf affects paused status but consumes zero elapsed.
+- A ticket reaching budget at the end of a staffed window should breach at that end; reviewing later during a closure preserves it. If response equals that instant, status is responded_late. If response occurs one minute before, responded_on_time and no breach. A breached ticket with a later active hold remains breached until response.
+- Review before first response (future response must not stop clock); review exactly at opening; review before all openings yields empty rows. Unknown teams return 404, duplicate T-10 across teams never merges, malformed timestamp (Feb 30, offset rather than Z, seconds nonzero, array query, missing field) returns JSON 400.
+- Save an existing note twice with stale then fresh revision. Verify original note behavior, holds unchanged and API SLA revision refreshed. Repeat read-only report and compare state file contents before/after.
+- Throttle or mock fetch: old team's slow result arrives after new team's fast result; change asOf while waiting; double refresh same inputs; old rejection after new success; edit note while data loading. UI must preserve selected time and search on retry, not show outdated metrics as current. Verify filter and tie ordering.
+- Stress: generate 5,000 distinct tickets over up to 90 days, each 30 overlapping/reordered holds, multiple weekday windows and overrides. Measure elapsed locally; compare small randomized samples with minute-by-minute oracle; record machine and timing, do not equate one sample with full production guarantees.
+
+## Likely AI failure modes
+Subtract each hold independently, treat dates as fixed-offset, accidentally count elapsed outside working hours, use local timezone of PHP host, rely on permissive DateTime parse, reset elapsed per window, set breach at report time, treat budget equality as on-time, stop on breach and lose elapsed, treat null hold end as zero, derive paused state from clipped intervals, use ticket ID globally, render stale async response, break note revision by replacing existing routes.
+
+## Suggested time allocation
+First 8 minutes: inspect fixture, current API and state; manually derive one boundary answer. Next 22: implement domain calculation and unit tests (calendar, union, threshold). Next 8: endpoint and validation. Next 15: browser integration, filter/order, failure and retry. Final 7: run starter and new tests, check two-team behavior and explain limits. Credit other coherent prioritization.
+
+## Walkthrough
+Ask candidate to trace T-11 and an autumn repeated hour, explain why their breach timestamp is the earliest possible, show exact response-at-budget behavior, explain complexity and scope of caching, demonstrate note edit and stale response handling, identify the source of truth for metrics, and show evidence of verification beyond an AI-generated test suite. Do not insist on a specific function or file layout. The performance target is an estimate; evaluate on measured data rather than claiming a fixed production latency.
