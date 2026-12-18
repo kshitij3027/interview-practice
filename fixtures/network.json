@@ -1,0 +1,42 @@
+{
+  "hubs": [
+    {"id":"OAK","normal":15,"express":null}, {"id":"RNO","normal":20,"express":5},
+    {"id":"SLC","normal":10,"express":0}, {"id":"DEN","normal":30,"express":null},
+    {"id":"PHX","normal":0,"express":null}, {"id":"DFW","normal":15,"express":null},
+    {"id":"BOI","normal":5,"express":null}, {"id":"SEA","normal":10,"express":null}
+  ],
+  "services": [
+    {"id":"r2","from":"RNO","to":"DFW","depart":180,"arrive":250},
+    {"id":"o3","from":"OAK","to":"RNO","depart":135,"arrive":175},
+    {"id":"s1","from":"SLC","to":"DEN","depart":200,"arrive":220},
+    {"id":"o1","from":"OAK","to":"RNO","depart":100,"arrive":150},
+    {"id":"d1","from":"DEN","to":"DFW","depart":250,"arrive":290},
+    {"id":"o2","from":"OAK","to":"SLC","depart":130,"arrive":190},
+    {"id":"s2","from":"SLC","to":"DFW","depart":190,"arrive":260},
+    {"id":"direct","from":"OAK","to":"DFW","depart":90,"arrive":260},
+    {"id":"r1","from":"RNO","to":"DFW","depart":170,"arrive":240},
+    {"id":"o3a","from":"OAK","to":"RNO","depart":135,"arrive":175},
+    {"id":"back","from":"RNO","to":"OAK","depart":200,"arrive":220},
+    {"id":"late","from":"OAK","to":"DFW","depart":240,"arrive":310},
+    {"id":"p1","from":"PHX","to":"SLC","depart":170,"arrive":190},
+    {"id":"b1","from":"BOI","to":"PHX","depart":150,"arrive":170},
+    {"id":"d2","from":"DEN","to":"DFW","depart":249,"arrive":285},
+    {"id":"o1","from":"OAK","to":"RNO","depart":100,"arrive":150},
+    {"id":"r3","from":"RNO","to":"SLC","depart":195,"arrive":200}
+  ],
+  "requests": [
+    {"id":"q1","origin":"OAK","destination":"DFW","ready":0,"deadline":260,"max_legs":3,"express_budget":1},
+    {"id":"q2","origin":"OAK","destination":"DFW","ready":0,"deadline":260,"max_legs":3,"express_budget":0},
+    {"id":"q3","origin":"OAK","destination":"DFW","ready":101,"deadline":260,"max_legs":3,"express_budget":0},
+    {"id":"q4","origin":"OAK","destination":"DFW","ready":0,"deadline":260,"max_legs":1,"express_budget":1},
+    {"id":"q5","origin":"OAK","destination":"DFW","ready":0,"deadline":290,"max_legs":3,"express_budget":0},
+    {"id":"q6","origin":"BOI","destination":"DFW","ready":150,"deadline":260,"max_legs":3,"express_budget":1},
+    {"id":"q7","origin":"BOI","destination":"DFW","ready":150,"deadline":260,"max_legs":2,"express_budget":1},
+    {"id":"q8","origin":"SEA","destination":"DFW","ready":0,"deadline":260,"max_legs":6,"express_budget":1},
+    {"id":"q9","origin":"DFW","destination":"DFW","ready":260,"deadline":260,"max_legs":1,"express_budget":0},
+    {"id":"q10","origin":"RNO","destination":"DFW","ready":180,"deadline":250,"max_legs":1,"express_budget":0},
+    {"id":"q11","origin":"OAK","destination":"DEN","ready":0,"deadline":220,"max_legs":3,"express_budget":0},
+    {"id":"q1","origin":"OAK","destination":"DFW","ready":0,"deadline":310,"max_legs":6,"express_budget":1},
+    {"id":"q12","origin":"BOI","destination":"DFW","ready":150,"deadline":290,"max_legs":4,"express_budget":0}
+  ]
+}
