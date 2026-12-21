@@ -1,0 +1,28 @@
+{
+  "cases": [{"id":"C10","effort":15},{"id":"C2","effort":20},{"id":"C3","effort":40},{"id":"C4","effort":5},{"id":"C5","effort":1000000000},{"id":"C6","effort":1000000000},{"id":"C7","effort":1000000000},{"id":"Z","effort":1}],
+  "links": [
+    {"id":"L3","a":"C3","b":"C4","start":12,"end":30},
+    {"id":"L1","a":"C10","b":"C2","start":10,"end":20},
+    {"id":"L4","a":"C2","b":"C3","start":14,"end":18},
+    {"id":"L2","a":"C2","b":"C10","start":16,"end":25},
+    {"id":"L1","a":"C2","b":"C10","start":10,"end":20},
+    {"id":"L5","a":"C10","b":"C4","start":17,"end":19},
+    {"id":"L6","a":"C5","b":"C6","start":1,"end":null},
+    {"id":"L7","a":"C6","b":"C7","start":1},
+    {"id":"L8","a":"C4","b":"C4","start":1,"end":null},
+    {"id":"L9","a":"C2","b":"C3","start":25,"end":26}
+  ],
+  "queries": [
+    {"id":"q","at":17,"case":"C3","peer":"C10"},
+    {"id":"before","at":9,"case":"C2","peer":"C10"},
+    {"id":"start","at":10,"case":"C2","peer":"C10"},
+    {"id":"cycle-break","at":18,"case":"C3","peer":"C10"},
+    {"id":"split","at":19,"case":"C3","peer":"C10"},
+    {"id":"parallel","at":20,"case":"C2","peer":"C10"},
+    {"id":"switch","at":25,"case":"C2","peer":"C10"},
+    {"id":"end","at":30,"case":"C4","peer":"C3"},
+    {"id":"wide","at":1000000000000,"case":"C7","peer":"C5"},
+    {"id":"self","at":1,"case":"Z","peer":"Z"},
+    {"id":"q","at":17,"case":"C3","peer":"C10"}
+  ]
+}
