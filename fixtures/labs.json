@@ -1,0 +1,13 @@
+[
+  {"id":"north","name":"North materials lab","stations":["receiving","prep","instrument"],"specimens":[
+    {"id":"S01","station":"receiving","barcode":"N-001","aliases":["OLD-1","SHARED"],"note":"Seal intact","revision":3},
+    {"id":"S02","station":"receiving","barcode":"N-002","aliases":["SHARED"],"note":"Priority","revision":1},
+    {"id":"S03","station":"receiving","barcode":"N-003","aliases":["n-003","OLD-3"],"note":"","revision":2},
+    {"id":"S04","station":"prep","barcode":"N-004","aliases":["OLD-4"],"note":"Ready","revision":5},
+    {"id":"S05","station":"receiving","barcode":"N-005","aliases":[],"note":"","revision":1}
+  ]},
+  {"id":"south","name":"South materials lab","stations":["receiving","prep"],"specimens":[
+    {"id":"S01","station":"receiving","barcode":"N-001","aliases":["SHARED"],"note":"South only","revision":1},
+    {"id":"S06","station":"prep","barcode":"S-006","aliases":[],"note":"","revision":1}
+  ]}
+]

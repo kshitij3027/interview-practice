@@ -1,0 +1,6 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>RelayBench</title><link rel="stylesheet" href="/style.css"></head>
+<body><main><header><h1>RelayBench</h1><p>Laboratory specimen inventory</p></header>
+<section class="controls"><label>Lab <select id="lab"></select></label><label>Search <input id="search" placeholder="Specimen or label"></label><button id="refresh">Refresh</button></section>
+<p id="status" role="status"></p><section><h2>Inventory</h2><table><thead><tr><th>ID</th><th>Station</th><th>Barcode / aliases</th><th>Revision</th><th>Note</th></tr></thead><tbody id="rows"></tbody></table></section>
+</main><script type="module" src="/app.mjs"></script></body></html>
