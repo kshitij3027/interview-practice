@@ -1,0 +1,20 @@
+P L1 1 WEST bolts 10 2 100 settled
+P L2 1 WEST bolts 20 7 140 settled
+P L3 2 WEST bolts 25 5 0 settled
+P L4 1 WEST bolts 30 8 120 settled
+P L2 2 EAST bolts 20 7 140 settled
+P L5 1 WEST bolts 15 3 90 settled
+P L5 2 WEST bolts 15 3 90 void
+P L6 1 WEST bolts 20 3 100 settled
+P L3 1 WEST bolts 12 1 80 settled
+P L7 1 WEST bolts 20 4 200 pending
+P L8 1 WEST nuts 20 20 999 settled
+P L6 1 WEST bolts 20 3 100 settled
+Q audit WEST bolts 10 30
+Q audit WEST bolts 20 31
+Q boundary WEST bolts 10 25
+Q east EAST bolts 0 30
+Q empty WEST bolts 11 20
+Q zero WEST bolts 25 26
+Q missing NORTH bolts 0 100
+Q other WEST nuts 0 100
