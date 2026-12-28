@@ -1,0 +1,32 @@
+[
+  {"id":"refund-regression","minimum_runs":3,"runs":[
+    {"id":"run-z","events":[{"seq":70,"action":"SAVE"},{"seq":1,"action":"OPEN"},{"seq":20,"action":"LOAD"},{"seq":90,"action":"CLOSE"},{"seq":100,"action":"OPEN"},{"seq":110,"action":"LOAD"},{"seq":120,"action":"SAVE"},{"seq":20,"action":"LOAD"}]},
+    {"id":"run-a","events":[{"seq":10,"action":"AUTH"},{"seq":11,"action":"OPEN"},{"seq":15,"action":"LOAD"},{"seq":40,"action":"SAVE"},{"seq":41,"action":null},{"seq":50,"action":"CLOSE"}]},
+    {"id":"run-b","events":[{"seq":1000000000000,"action":"SAVE"},{"seq":5,"action":"OPEN"},{"seq":8,"action":"LOAD"}]},
+    {"id":"run-c","events":[{"seq":0,"action":"OPEN"},{"seq":1,"action":"LOAD"},{"seq":2,"action":null},{"seq":3,"action":"SAVE"}]},
+    {"id":"run-d","events":[{"seq":6,"action":"OPEN"},{"seq":7,"action":"LOAD"},{"seq":8,"action":"SAVE"},{"seq":9,"action":"NOTIFY"}]}
+  ]},
+  {"id":"tie-review","minimum_runs":2,"runs":[
+    {"id":"z","events":[{"seq":1,"action":"B"},{"seq":2,"action":"Y"},{"seq":3,"action":null},{"seq":4,"action":"A"},{"seq":5,"action":"Z"}]},
+    {"id":"a","events":[{"seq":1,"action":"A"},{"seq":2,"action":"Z"},{"seq":3,"action":null},{"seq":4,"action":"B"},{"seq":5,"action":"Y"}]},
+    {"id":"m","events":[{"seq":5,"action":"B"},{"seq":6,"action":"Y"}]}
+  ]},
+  {"id":"retries-are-not-runs","minimum_runs":2,"runs":[
+    {"id":"single","events":[{"seq":0,"action":"SYNC"},{"seq":1,"action":"SYNC"},{"seq":2,"action":"SYNC"},{"seq":2,"action":"SYNC"}]},
+    {"id":"other","events":[{"seq":0,"action":"CHECK"}]}
+  ]},
+  {"id":"redacted","minimum_runs":2,"runs":[
+    {"id":"r1","events":[{"seq":0,"action":"A"},{"seq":1,"action":null},{"seq":2,"action":"B"}]},
+    {"id":"r2","events":[{"seq":5,"action":"A"},{"seq":9,"action":"B"}]}
+  ]},
+  {"id":"overlap","minimum_runs":2,"runs":[
+    {"id":"two","events":[{"seq":2,"action":"PING"},{"seq":4,"action":"PING"},{"seq":8,"action":"PING"}]},
+    {"id":"one","events":[{"seq":1,"action":"PING"},{"seq":2,"action":"PING"},{"seq":3,"action":"PING"},{"seq":4,"action":"PING"}]}
+  ]},
+  {"id":"code-boundary","minimum_runs":2,"runs":[
+    {"id":"a","events":[{"seq":0,"action":"AB"},{"seq":1,"action":"C"}]},
+    {"id":"b","events":[{"seq":0,"action":"A"},{"seq":1,"action":"BC"}]}
+  ]},
+  {"id":"empty","minimum_runs":3,"runs":[{"id":"a","events":[]},{"id":"b","events":[{"seq":1,"action":null}]}]},
+  {"id":"empty","minimum_runs":2,"runs":[]}
+]
