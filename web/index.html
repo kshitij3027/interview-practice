@@ -1,0 +1,7 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FieldFolio</title>
+<style>body{font:16px system-ui;max-width:1000px;margin:32px auto;padding:0 16px;background:#f8fafc;color:#172435}header,section{background:white;padding:20px;border:1px solid #d9e0e7;border-radius:10px;margin:12px 0}label{display:block;margin:10px 0}input,textarea,select,button{font:inherit;padding:6px}textarea{width:95%}button{cursor:pointer}li{margin:6px 0}pre{white-space:pre-wrap;overflow-wrap:anywhere}#message{min-height:1.5em;color:#9b331c}</style>
+<header><h1>FieldFolio</h1><p>Facilities inspection console</p><label>Site <select id="site"></select></label><label>Search <input id="q" type="search" placeholder="Asset or ID"></label><p id="message" role="status"></p></header>
+<section><h2>Inspections</h2><ul id="records"></ul></section>
+<section id="detail" hidden><h2 id="title"></h2><p id="revision"></p><form id="edit"><label>Condition <select id="condition"><option>ok</option><option>watch</option><option>repair</option></select></label><label>Note <textarea id="note" rows="2"></textarea></label><label>Clearance (mm, blank = unmeasured) <input id="clearance" type="number" min="0" max="500" step="1"></label><button>Save online edit</button><button type="button" id="reload">Reload record</button></form><h3>Revision history</h3><pre id="history"></pre></section>
+<script type="module" src="/app.mjs"></script></html>
