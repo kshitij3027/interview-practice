@@ -1,0 +1,22 @@
+[
+ {"id":"edge-z","revision":2,"workload":"checkout","latency":12,"memory":30,"cost":8,"traffic":90,"status":"active"},
+ {"id":"edge-b","revision":1,"workload":"checkout","latency":10,"memory":30,"cost":8,"traffic":40,"status":"active"},
+ {"id":"edge-a","revision":1,"workload":"checkout","latency":10,"memory":30,"cost":8,"traffic":0,"status":"active"},
+ {"id":"edge-c","revision":1,"workload":"checkout","latency":10,"memory":28,"cost":9,"traffic":70,"status":"active"},
+ {"id":"edge-d","revision":1,"workload":"checkout","latency":9,"memory":30,"cost":8,"traffic":100,"status":"active"},
+ {"id":"edge-e","revision":1,"workload":"checkout","latency":12,"memory":30,"cost":7,"traffic":12,"status":"active"},
+ {"id":"edge-f","revision":1,"workload":"checkout","latency":12,"memory":35,"cost":8,"traffic":31,"status":"active"},
+ {"id":"edge-g","revision":1,"workload":"checkout","latency":12,"memory":35,"cost":8,"traffic":31,"status":"active"},
+ {"id":"edge-h","revision":1,"workload":"checkout","latency":12,"memory":35,"cost":9,"traffic":50,"status":"active"},
+ {"id":"edge-z","revision":1,"workload":"checkout","latency":1,"memory":1,"cost":1,"traffic":1000,"status":"active"},
+ {"id":"edge-b","revision":1,"workload":"checkout","latency":10,"memory":30,"cost":8,"traffic":40,"status":"active","source":"retry"},
+ {"id":"old","revision":1,"workload":"checkout","latency":0,"memory":0,"cost":0,"traffic":500,"status":"active"},
+ {"id":"old","revision":2,"workload":"checkout","latency":0,"memory":0,"cost":0,"traffic":500,"status":"retired"},
+ {"id":"move","revision":1,"workload":"checkout","latency":0,"memory":0,"cost":0,"traffic":600,"status":"active"},
+ {"id":"move","revision":2,"workload":"search","latency":8,"memory":5,"cost":3,"traffic":1000000000000,"status":"active"},
+ {"id":"s-a","revision":1,"workload":"search","latency":8,"memory":5,"cost":3,"traffic":1000000000000,"status":"active"},
+ {"id":"s-b","revision":1,"workload":"search","latency":8,"memory":5,"cost":4,"traffic":1,"status":"active"},
+ {"id":"s-c","revision":1,"workload":"search","latency":9,"memory":4,"cost":3,"traffic":1,"status":"active"},
+ {"id":"s-d","revision":1,"workload":"search","latency":9,"memory":5,"cost":4,"traffic":2,"status":"active"},
+ {"id":"isolated","revision":1,"workload":"billing","latency":1000000000000,"memory":1000000000000,"cost":1000000000000,"traffic":0,"status":"active"}
+]
