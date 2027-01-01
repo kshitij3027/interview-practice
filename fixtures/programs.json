@@ -1,0 +1,12 @@
+[
+  {"id":"north","funds":[{"id":"F2","balance":7},{"id":"F1","balance":8},{"id":"F3","balance":4},{"id":"F0","balance":0}],
+   "requests":[{"id":"C","demand":5,"urgent":true},{"id":"A","demand":8,"urgent":true},{"id":"B","demand":7,"urgent":false},{"id":"D","demand":4,"urgent":false},{"id":"E","demand":2,"urgent":true},{"id":"Z","demand":0,"urgent":true}],
+   "offers":[{"fund":"F1","request":"A","cap":8,"fee":0},{"fund":"F1","request":"B","cap":8,"fee":1},{"fund":"F2","request":"A","cap":7,"fee":2},{"fund":"F2","request":"C","cap":5,"fee":1},{"fund":"F3","request":"C","cap":4,"fee":0},{"fund":"F3","request":"D","cap":4,"fee":4},{"fund":"F1","request":"B","cap":8,"fee":1},{"fund":"F0","request":"E","cap":2,"fee":0},{"fund":"F1","request":"Z","cap":4,"fee":0},{"fund":"F3","request":"E","cap":0,"fee":0}]},
+  {"id":"south","funds":[{"id":"F1","balance":5},{"id":"F2","balance":5}],
+   "requests":[{"id":"A","demand":5,"urgent":true},{"id":"B","demand":5,"urgent":false}],
+   "offers":[{"fund":"F1","request":"A","cap":5,"fee":0},{"fund":"F1","request":"B","cap":5,"fee":10},{"fund":"F2","request":"A","cap":5,"fee":5}]},
+  {"id":"empty","funds":[],"requests":[{"id":"A","demand":9,"urgent":true}],"offers":[]},
+  {"id":"large","funds":[{"id":"F1","balance":1000000000},{"id":"F2","balance":1000000000}],
+   "requests":[{"id":"A","demand":1000000000,"urgent":true},{"id":"B","demand":1000000000,"urgent":false}],
+   "offers":[{"fund":"F1","request":"A","cap":1000000000,"fee":1000000000},{"fund":"F2","request":"B","cap":1000000000,"fee":1000000000}]}
+]
